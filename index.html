@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>대구 남구청 장례지원</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700;900&display=swap');
+        body {
+            font-family: 'Noto Sans KR', sans-serif;
+            background-color: #0f172a; /* Slate 900 background for a sleek, cohesive feel */
+        }
+    </style>
+</head>
+<body class="bg-slate-900 min-h-screen pb-12 text-slate-100 flex justify-center">
+
+    <div class="w-full max-w-md bg-slate-900 min-h-screen flex flex-col shadow-2xl relative">
+        
+        <!-- App Title Header -->
+        <header class="bg-[#1e293b] p-5 text-center sticky top-0 shadow-lg z-50 border-b border-slate-800">
+            <h1 class="text-xl font-black tracking-tight text-white flex items-center justify-center gap-2">
+                🏛️ 대구 남구청 장례지원
+            </h1>
+            <p class="text-xs text-amber-500 mt-1 font-semibold tracking-wider">가장 경건하고 품격있는 배웅</p>
+        </header>
+
+        <!-- Dynamic Tab Selector Row -->
+        <div class="bg-slate-800 px-4 pb-3 pt-1 flex gap-2 sticky top-[72px] z-40 border-b border-slate-700">
+            <button id="tab-services" onclick="switchTab(0)" class="flex-1 py-2.5 rounded-lg text-sm font-bold text-center transition-all duration-200 bg-amber-500 text-slate-900 shadow-md">
+                장례지원 서비스
+            </button>
+            <button id="tab-contacts" onclick="switchTab(1)" class="flex-1 py-2.5 rounded-lg text-sm font-bold text-center transition-all duration-200 bg-slate-700 text-slate-300">
+                거래처 연락망
+            </button>
+        </div>
+
+        <!-- 1. SERVICES TAB CONTENT -->
+        <div id="content-services" class="p-4 space-y-4 flex-1">
+            
+            <!-- Hero Banner -->
+            <div class="relative w-full h-32 rounded-2xl overflow-hidden shadow-md">
+                <img src="https://images.unsplash.com/photo-1544816155-12df9643f363?q=80&w=600&auto=format&fit=crop" 
+                     alt="대구 남구청 장례지원 배경" 
+                     class="w-full h-full object-cover brightness-[0.45]" />
+                <div class="absolute inset-0 flex flex-col justify-end p-4 bg-gradient-to-t from-slate-950/90 to-transparent">
+                    <span class="text-xs text-amber-400 font-bold tracking-wider">협약 장례 특별 지원</span>
+                    <h2 class="text-lg font-black text-white mt-0.5">실속 협약 패키지</h2>
+                </div>
+            </div>
+
+            <!-- Highlighting Title Card "상품 (245만원)" -->
+            <div class="bg-white rounded-2xl p-6 shadow-xl border border-slate-100 text-center relative overflow-hidden">
+                <div class="absolute top-0 left-0 w-full h-1.5 bg-amber-500"></div>
+                <h2 class="text-xs font-bold text-slate-500 uppercase tracking-wider mb-1">실속 협약 상품</h2>
+                <div class="text-3xl font-extrabold text-slate-900 my-1">
+                    상품 (245만원)
+                </div>
+                <p class="text-sm text-rose-600 font-extrabold tracking-wide mt-1">「부가세 별도」</p>
+            </div>
+
+            <!-- Table Title Header -->
+            <div class="px-1 flex items-center gap-2">
+                <span class="text-base">📋</span>
+                <h3 class="text-sm font-bold text-slate-300">장례지원 제공 서비스 상세 내용</h3>
+            </div>
+
+            <!-- Brochure-style Table representation -->
+            <div class="bg-white rounded-2xl shadow-lg border border-slate-200 overflow-hidden text-slate-800">
+                <div class="bg-slate-800 py-3 px-4 flex items-center text-xs font-black text-white border-b border-slate-700">
+                    <div class="w-1/4 text-center">구 분</div>
+                    <div class="w-px h-4 bg-slate-600"></div>
+                    <div class="w-3/4 pl-4 text-left">서 비 스 내 용</div>
+                </div>
+
+                <div class="divide-y divide-slate-100">
+                    <!-- 고인용품 -->
+                    <div class="flex p-4 items-start min-h-[80px]">
+                        <div class="w-1/4 text-center font-bold text-slate-900 text-sm py-1">고인용품</div>
+                        <div class="w-3/4 pl-4 text-xs text-slate-600 space-y-1">
+                            <p class="leading-relaxed"><strong class="text-slate-800">수의(壽衣):</strong> 저마 / 기계직 / 규격품 (염멧베 포함) <span class="text-emerald-600 font-bold ml-1">제공</span></p>
+                            <p class="leading-relaxed"><strong class="text-slate-800">관(棺):</strong> 화장전용 오동나무 0.6치(2.5cm) <span class="text-emerald-600 font-bold ml-1">제공</span> <span class="text-[10px] text-slate-400 font-medium">(매장 시 별도)</span></p>
+                            <div class="bg-slate-50 p-2 rounded border border-slate-100 mt-1.5 leading-normal">
+                                <span class="text-slate-800 font-bold block mb-0.5">[입관용품 일체 제공]</span>
+                                <span class="text-[11px] text-slate-500">관보, 명정, 보공, 알코올, 탈지면, 함영, 과대, 지매, 염지, 결관보, 한지, 수세포, 베개, 습신, 운아, 다라니경 外</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 빈소용품 -->
+                    <div class="flex p-4 items-start min-h-[80px]">
+                        <div class="w-1/4 text-center font-bold text-slate-900 text-sm py-1">빈소용품</div>
+                        <div class="w-3/4 pl-4 text-xs text-slate-600">
+                            <div class="bg-slate-50 p-2 rounded border border-slate-100 leading-normal">
+                                <span class="text-slate-800 font-bold block mb-0.5">[장의 용품 일체 제공]</span>
+                                <span class="text-[11px] text-slate-500">부의록, 위패, 제단 초, 분향 초, 혼백, 향, 운구 장갑, 영정리본 外 빈소 용품 일체</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 고인이송 -->
+                    <div class="flex p-4 items-start min-h-[80px]">
+                        <div class="w-1/4 text-center font-bold text-slate-900 text-sm py-1">고인이송</div>
+                        <div class="w-3/4 pl-4 text-xs text-slate-600">
+                            <p class="leading-relaxed">이송 요청 시 <span class="text-emerald-600 font-bold">관내 무료</span> <span class="text-[10px] text-rose-500 font-bold ml-1">(종합병원 적용 불가)</span></p>
+                        </div>
+                    </div>
+
+                    <!-- 장례차량 -->
+                    <div class="flex p-4 items-start min-h-[80px]">
+                        <div class="w-1/4 text-center font-bold text-slate-900 text-sm py-1">장례차량</div>
+                        <div class="w-3/4 pl-4 text-xs text-slate-600 space-y-1">
+                            <p class="leading-relaxed"><strong class="text-slate-800">장의버스:</strong> 조객용 버스 35인승 (100km) <span class="text-emerald-600 font-bold ml-1">제공</span></p>
+                            <p class="leading-relaxed"><strong class="text-slate-800">리무진:</strong> 고인전용 리무진 08인승 (관내 화장장) <span class="text-emerald-600 font-bold ml-1">제공</span></p>
+                        </div>
+                    </div>
+
+                    <!-- 일손 지원 -->
+                    <div class="flex p-4 items-start min-h-[80px]">
+                        <div class="w-1/4 text-center font-bold text-slate-900 text-sm py-1">일손 지원</div>
+                        <div class="w-3/4 pl-4 text-xs text-slate-600">
+                            <p class="leading-relaxed"><strong class="text-slate-800">도우미 지원:</strong> 4명 &times; 10시간 <span class="text-blue-600 font-bold ml-1">남구청 지원</span></p>
+                            <p class="text-[10px] text-slate-400 mt-1">* 시간외 수당 발생 시 1시간당 15,000원</p>
+                        </div>
+                    </div>
+
+                    <!-- 상복 -->
+                    <div class="flex p-4 items-start min-h-[80px]">
+                        <div class="w-1/4 text-center font-bold text-slate-900 text-sm py-1">상복</div>
+                        <div class="w-3/4 pl-4 text-xs text-slate-600 space-y-1">
+                            <p class="leading-relaxed"><strong class="text-slate-800">남상복:</strong> 3벌 <span class="text-emerald-600 font-bold ml-1">제공</span> <span class="text-[10px] text-slate-400">(셔츠 + 넥타이 포함)</span></p>
+                            <p class="leading-relaxed"><strong class="text-slate-800">여상복:</strong> 여자개량한복 5벌 <span class="text-emerald-600 font-bold ml-1">제공</span></p>
+                        </div>
+                    </div>
+
+                    <!-- 봉안 -->
+                    <div class="flex p-4 items-start min-h-[80px]">
+                        <div class="w-1/4 text-center font-bold text-slate-900 text-sm py-1">봉안</div>
+                        <div class="w-3/4 pl-4 text-xs text-slate-600">
+                            <p class="leading-relaxed"><strong class="text-slate-800">화장 시:</strong> 목 유골함 <span class="text-emerald-600 font-bold ml-1">제공</span> <span class="text-[10px] text-slate-400 ml-1">(진공유골함 선택 시 별도)</span></p>
+                        </div>
+                    </div>
+
+                    <!-- 인력 지원 -->
+                    <div class="flex p-4 items-start min-h-[80px]">
+                        <div class="w-1/4 text-center font-bold text-slate-900 text-sm py-1">인력 지원</div>
+                        <div class="w-3/4 pl-4 text-xs text-slate-600 space-y-1.5">
+                            <p class="leading-relaxed"><strong class="text-slate-800">장례지도사:</strong> 1명 3일 파견 (장례 예식 총괄진행)</p>
+                            <p class="leading-relaxed"><strong class="text-slate-800">습염:</strong> 전통방식 습염 <span class="text-emerald-600 font-bold ml-1">제공</span> <span class="text-[10px] text-slate-400 font-medium">(꽃 장식 습염 별도)</span></p>
+                            <p class="leading-relaxed"><strong class="text-slate-800">염습상례사:</strong> 2명 입관 <span class="text-emerald-600 font-bold ml-1">제공</span> <span class="text-[10px] text-slate-400 font-medium">(기술비용 포함)</span></p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Footer Info Section -->
+            <div class="bg-amber-950/30 rounded-2xl p-4 border border-amber-500/20 text-xs text-amber-200/90 space-y-2">
+                <div class="flex items-center gap-1.5 font-bold text-sm text-amber-400">
+                    <span>⚠️</span>
+                    <span>【선택 사항】</span>
+                </div>
+                <p class="leading-relaxed">• 장지식사 및 탈상 예물 (산역, 봉안함, 봉안당, 공원묘지, 평장 그외)은 고객 편의에 따른 별도 선택 사항입니다.</p>
+                <p class="leading-relaxed">• 차량거리 추가시 (2022년 기준) km당 2,000원의 추가 비용이 발생합니다.</p>
+            </div>
+        </div>
+
+        <!-- 2. CONTACTS TAB CONTENT -->
+        <div id="content-contacts" class="p-4 space-y-4 flex-1 hidden">
+            
+            <!-- Descriptive Header Card -->
+            <div class="bg-slate-800 rounded-2xl p-4 border border-slate-700 flex items-start gap-3">
+                <span class="text-2xl mt-0.5">📞</span>
+                <div class="space-y-1">
+                    <h3 class="text-sm font-bold text-white">협력 거래처 연락망</h3>
+                    <p class="text-xs text-slate-400 leading-relaxed">
+                        각 분야별 전문 협력 업체 연락처입니다. 버튼을 눌러 바로 전화 연결하거나 번호를 복사할 수 있습니다.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Contacts Cards Container -->
+            <div class="space-y-3.5">
+                
+                <!-- 장례용품 -->
+                <div class="bg-white rounded-2xl p-5 shadow-lg border border-slate-100 text-slate-800 space-y-4">
+                    <div class="flex items-center gap-3">
+                        <div class="w-8 h-8 rounded-lg bg-amber-500/10 flex items-center justify-center text-amber-600 text-lg">
+                            🛒
+                        </div>
+                        <div>
+                            <span class="text-[10px] font-bold text-amber-600 tracking-wider block">장례용품</span>
+                            <h4 class="text-base font-extrabold text-slate-900">영림(임부장)</h4>
+                        </div>
+                    </div>
+                    <div class="flex items-center justify-between pt-1">
+                        <span class="text-lg font-black tracking-wider text-slate-800">010-4516-4477</span>
+                        <div class="flex gap-2">
+                            <button onclick="copyNumber('010-4516-4477', '장례용품 임부장')" class="p-2 bg-slate-100 hover:bg-slate-200 active:scale-95 transition-all rounded-lg text-slate-700" title="복사">
+                                <span class="text-sm">📋</span>
+                            </button>
+                            <a href="tel:01045164477" class="px-3.5 py-1.5 bg-amber-500 hover:bg-amber-600 active:scale-95 transition-all rounded-lg text-slate-900 text-xs font-bold flex items-center gap-1 shadow-sm">
+                                <span>📞</span> 전화
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 도우미 -->
+                <div class="bg-white rounded-2xl p-5 shadow-lg border border-slate-100 text-slate-800 space-y-4">
+                    <div class="flex items-center gap-3">
+                        <div class="w-8 h-8 rounded-lg bg-blue-500/10 flex items-center justify-center text-blue-600 text-lg">
+                            👩‍💼
+                        </div>
+                        <div>
+                            <span class="text-[10px] font-bold text-blue-600 tracking-wider block">도우미</span>
+                            <h4 class="text-base font-extrabold text-slate-900">정영란 팀장</h4>
+                        </div>
+                    </div>
+                    <div class="flex items-center justify-between pt-1">
+                        <span class="text-lg font-black tracking-wider text-slate-800">010-8652-0670</span>
+                        <div class="flex gap-2">
+                            <button onclick="copyNumber('010-8652-0670', '도우미 정영란 팀장')" class="p-2 bg-slate-100 hover:bg-slate-200 active:scale-95 transition-all rounded-lg text-slate-700" title="복사">
+                                <span class="text-sm">📋</span>
+                            </button>
+                            <a href="tel:01086520670" class="px-3.5 py-1.5 bg-blue-600 hover:bg-blue-700 active:scale-95 transition-all rounded-lg text-white text-xs font-bold flex items-center gap-1 shadow-sm">
+                                <span>📞</span> 전화
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 차량 -->
+                <div class="bg-white rounded-2xl p-5 shadow-lg border border-slate-100 text-slate-800 space-y-4">
+                    <div class="flex items-center gap-3">
+                        <div class="w-8 h-8 rounded-lg bg-emerald-500/10 flex items-center justify-center text-emerald-600 text-lg">
+                            🚐
+                        </div>
+                        <div>
+                            <span class="text-[10px] font-bold text-emerald-600 tracking-wider block">차량</span>
+                            <h4 class="text-base font-extrabold text-slate-900">한일(윤사장)</h4>
+                        </div>
+                    </div>
+                    <div class="flex items-center justify-between pt-1">
+                        <span class="text-lg font-black tracking-wider text-slate-800">010-4507-0782</span>
+                        <div class="flex gap-2">
+                            <button onclick="copyNumber('010-4507-0782', '차량 윤사장')" class="p-2 bg-slate-100 hover:bg-slate-200 active:scale-95 transition-all rounded-lg text-slate-700" title="복사">
+                                <span class="text-sm">📋</span>
+                            </button>
+                            <a href="tel:01045070782" class="px-3.5 py-1.5 bg-emerald-600 hover:bg-emerald-700 active:scale-95 transition-all rounded-lg text-white text-xs font-bold flex items-center gap-1 shadow-sm">
+                                <span>📞</span> 전화
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 예복 -->
+                <div class="bg-white rounded-2xl p-5 shadow-lg border border-slate-100 text-slate-800 space-y-4">
+                    <div class="flex items-center gap-3">
+                        <div class="w-8 h-8 rounded-lg bg-purple-500/10 flex items-center justify-center text-purple-600 text-lg">
+                            👔
+                        </div>
+                        <div>
+                            <span class="text-[10px] font-bold text-purple-600 tracking-wider block">예복</span>
+                            <h4 class="text-base font-extrabold text-slate-900">대경(강대근)</h4>
+                        </div>
+                    </div>
+                    <div class="flex items-center justify-between pt-1">
+                        <span class="text-lg font-black tracking-wider text-slate-800">010-7304-7333</span>
+                        <div class="flex gap-2">
+                            <button onclick="copyNumber('010-7304-7333', '예복 강대근')" class="p-2 bg-slate-100 hover:bg-slate-200 active:scale-95 transition-all rounded-lg text-slate-700" title="복사">
+                                <span class="text-sm">📋</span>
+                            </button>
+                            <a href="tel:01073047333" class="px-3.5 py-1.5 bg-purple-600 hover:bg-purple-700 active:scale-95 transition-all rounded-lg text-white text-xs font-bold flex items-center gap-1 shadow-sm">
+                                <span>📞</span> 전화
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 제단 -->
+                <div class="bg-white rounded-2xl p-5 shadow-lg border border-slate-100 text-slate-800 space-y-4">
+                    <div class="flex items-center gap-3">
+                        <div class="w-8 h-8 rounded-lg bg-rose-500/10 flex items-center justify-center text-rose-600 text-lg">
+                            🌸
+                        </div>
+                        <div>
+                            <span class="text-[10px] font-bold text-rose-600 tracking-wider block">제단</span>
+                            <h4 class="text-base font-extrabold text-slate-900">달맞이(백사장)</h4>
+                        </div>
+                    </div>
+                    <div class="flex items-center justify-between pt-1">
+                        <span class="text-lg font-black tracking-wider text-slate-800">010-3538-1309</span>
+                        <div class="flex gap-2">
+                            <button onclick="copyNumber('010-3538-1309', '제단 백사장')" class="p-2 bg-slate-100 hover:bg-slate-200 active:scale-95 transition-all rounded-lg text-slate-700" title="복사">
+                                <span class="text-sm">📋</span>
+                            </button>
+                            <a href="tel:01035381309" class="px-3.5 py-1.5 bg-rose-600 hover:bg-rose-700 active:scale-95 transition-all rounded-lg text-white text-xs font-bold flex items-center gap-1 shadow-sm">
+                                <span>📞</span> 전화
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+            
+            <div class="h-8"></div>
+        </div>
+
+    </div>
+
+    <!-- Beautiful Minimalist Toast Notification popup -->
+    <div id="toast" class="fixed bottom-6 left-1/2 transform -translate-x-1/2 px-4 py-2.5 bg-slate-800 border border-slate-700 text-white text-xs font-semibold rounded-xl shadow-2xl flex items-center gap-2 opacity-0 scale-90 pointer-events-none transition-all duration-300 z-50">
+        <span>✅</span>
+        <span id="toast-message">번호가 성공적으로 복사되었습니다.</span>
+    </div>
+
+    <!-- JavaScript logic for Tab Switching & Copy to Clipboard -->
+    <script>
+        function switchTab(index) {
+            const btnServices = document.getElementById('tab-services');
+            const btnContacts = document.getElementById('tab-contacts');
+            const contentServices = document.getElementById('content-services');
+            const contentContacts = document.getElementById('content-contacts');
+
+            if (index === 0) {
+                // Activate Services tab
+                btnServices.className = "flex-1 py-2.5 rounded-lg text-sm font-bold text-center transition-all duration-200 bg-amber-500 text-slate-900 shadow-md";
+                btnContacts.className = "flex-1 py-2.5 rounded-lg text-sm font-bold text-center transition-all duration-200 bg-slate-700 text-slate-300";
+                
+                contentServices.classList.remove('hidden');
+                contentContacts.classList.add('hidden');
+            } else {
+                // Activate Contacts tab
+                btnServices.className = "flex-1 py-2.5 rounded-lg text-sm font-bold text-center transition-all duration-200 bg-slate-700 text-slate-300";
+                btnContacts.className = "flex-1 py-2.5 rounded-lg text-sm font-bold text-center transition-all duration-200 bg-amber-500 text-slate-900 shadow-md";
+                
+                contentServices.classList.add('hidden');
+                contentContacts.classList.remove('hidden');
+            }
+        }
+
+        function copyNumber(number, label) {
+            navigator.clipboard.writeText(number).then(() => {
+                showToast(label + ' 연락처가 복사되었습니다.');
+            }).catch(err => {
+                // Fallback approach
+                const tempTextArea = document.createElement('textarea');
+                tempTextArea.value = number;
+                document.body.appendChild(tempTextArea);
+                tempTextArea.select();
+                try {
+                    document.execCommand('copy');
+                    showToast(label + ' 연락처가 복사되었습니다.');
+                } catch (e) {
+                    showToast('복사 실패하였습니다.');
+                }
+                document.body.removeChild(tempTextArea);
+            });
+        }
+
+        let toastTimeout = null;
+        function showToast(message) {
+            const toast = document.getElementById('toast');
+            const toastMsg = document.getElementById('toast-message');
+            
+            toastMsg.innerText = message;
+            
+            // Clear existing timeout if any
+            if (toastTimeout) {
+                clearTimeout(toastTimeout);
+            }
+            
+            // Show toast
+            toast.classList.remove('opacity-0', 'scale-90', 'pointer-events-none');
+            toast.classList.add('opacity-100', 'scale-100');
+            
+            // Auto hide after 2.5 seconds
+            toastTimeout = setTimeout(() => {
+                toast.classList.remove('opacity-100', 'scale-100');
+                toast.classList.add('opacity-0', 'scale-90', 'pointer-events-none');
+            }, 2500);
+        }
+    </script>
+</body>
+</html>
